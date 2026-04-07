@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+/* Center */
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+}
+
+/* Buttons */
+.btn {
+  display: block;
+  width: 80%;
+  margin: 10px auto;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+}
+
+/* Message */
+.msg {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #ffd1dc;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  font-size: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="music2.mp3" type="audio/mp3">
+</audio>
+
+<!-- Tap Start -->
+<div class="overlay" onclick="startSite()">
+  Tap to Start 💫
+</div>
+
+<div class="container">
+
+  <!-- Start -->
+  <div id="start">
+    <h2>Let’s start the game 💖</h2>
+    <button class="btn" onclick="startGame()">Start</button>
+  </div>
+
+  <!-- Q1 -->
+  <div id="q1" class="hidden">
+    <h3>Mujhme sabse zyada kya pasand hai tumhe? 😏</h3>
+
+    <button class="btn" onclick="answer(1, false)">Tumhari smile 😍</button>
+    <button class="btn" onclick="answer(1, false)">Tumhara gussa 😤</button>
+    <button class="btn" onclick="answer(1, true)">Tumhari bakbak 😂</button>
+
+    <div class="msg" id="msg1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div id="q2" class="hidden">
+    <h3>Main tumhare liye kya hoon? ❤️</h3>
+
+    <button class="btn" onclick="answer(2, false)">Just a friend 😐</button>
+    <button class="btn" onclick="answer(2, true)">Kuch zyada hi special ❤️</button>
+    <button class="btn" onclick="answer(2, false)">Timepass 😒</button>
+
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div id="q3" class="hidden">
+    <h3>Tumhe meri yaad kab aati hai? 🥺</h3>
+
+    <button class="btn" onclick="answer(3, false)">Kabhi nahi 😅</button>
+    <button class="btn" onclick="answer(3, false)">Kabhi kabhi 🤔</button>
+    <button class="btn" onclick="answer(3, true)">Har time 🥺❤️</button>
+
+    <div class="msg" id="msg3"></div>
+  </div>
+
+  <!-- End -->
+  <div id="end" class="hidden">
+    <h2>You completed the game ❤️</h2>
+    <button class="btn" onclick="nextPage()">Next ❤️</button>
+  </div>
+
+</div>
+
+<script>
+function startSite() {
+  document.getElementById("music").play();
+  document.querySelector(".overlay").style.display = "none";
+}
+
+function startGame() {
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("q1").classList.remove("hidden");
+}
+
+function answer(q, correct) {
+  let msg = document.getElementById("msg" + q);
+
+  if (correct) {
+    msg.innerText = "Awww… tum mujhe itna jaanti ho 🥺❤️";
+  } else {
+    msg.innerText = "Galat 😤… par chalo cute ho isliye maaf 😌";
+  }
+
+  setTimeout(() => {
+    document.getElementById("q" + q).classList.add("hidden");
+
+    if (q < 3) {
+      document.getElementById("q" + (q + 1)).classList.remove("hidden");
+    } else {
+      document.getElementById("end").classList.remove("hidden");
+    }
+  }, 1500);
+}
+
+function nextPage() {
+  window.location.href = "page3.html";
+}
+</script>
+
+</body>
+</html>window.location.href = "page2.html";
