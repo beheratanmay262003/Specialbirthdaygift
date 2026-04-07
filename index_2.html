@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial;
+  background: url('bg.jpg') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 💖 Pink Start Screen */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff9a9e, #ff4d6d);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ✨ Glass Letter Box */
+.box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+.title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: black;
+}
+
+/* Text */
+.text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: black;
+  text-shadow: 0 0 3px rgba(255,255,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="music3.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💖 Start Screen -->
+<div class="overlay" onclick="startPage()">
+  Tap to feel the music 💫
+</div>
+
+<!-- ✨ Letter -->
+<div class="box">
+  <div class="title">For You ❤️</div>
+
+  <div class="text">
+    Pata nahi kaha se start karu… par bas itna kehna hai ki tum waise hi nahi ho jaise duniya ke baaki log hote hain. Tum thodi alag ho… aur shayad isi wajah se itni special ho.  
+
+    Teri aankhon mein ek ajeeb sa sukoon hai… jaise unhe dekhte hi sab kuch thoda sa theek lagne lagta hai. Aur teri baatein… kabhi hasi dilati hai, kabhi sochne pe majboor karti hai… par har baar dil ke thoda aur kareeb le aati hai.  
+
+    Teri smile… honestly, uska koi competition hi nahi hai. Bina kisi reason ke bhi agar tu smile kare na, toh lagta hai pura din set ho gaya.  
+
+    Aur jab baat aati hai teri aadaton ki… toh woh chhoti chhoti cheezein hi sabse zyada special lagti hain. Tera way of talking, tera style, tera har ek reaction… sab kuch alag hai.  
+
+    (jab baat tera gala ka ata hai bass ek word nikalta hai khabo ami 💫)  
+
+    Shayad tu realize na kare… par tu kisi ke liye itni important hai jitna tu soch bhi nahi sakti. Aur haan, yeh sab bas likhne ke liye nahi hai… dil se hai.  
+
+    Bas itna hi…  
+    Once again… Happy Birthday Rashmi ji ❤️🎂
+  </div>
+</div>
+
+<script>
+function startPage() {
+  document.getElementById("music").play();
+  document.querySelector(".overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>
